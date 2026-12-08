@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+</head>
+<body>
+    <a href="{% url 'lessonsdb:lesson_list' %}">← All lessons</a>
+    <hr>
+    {{ lesson_html|safe }}
+</body>
+</html>

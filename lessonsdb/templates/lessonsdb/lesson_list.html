@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>English Lessons</title>
+</head>
+<body>
+    <h1>English Lessons</h1>
+
+    <form method="get">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search lessons...">
+        <button type="submit">Search</button>
+        {% if query %}<a href="{% url 'lessonsdb:lesson_list' %}">Clear</a>{% endif %}
+    </form>
+
+    <hr>
+
+    <ul>
+        {% for lesson in lessons %}
+            <li>
+                <a href="{% url 'lessonsdb:lesson_detail' lesson.slug %}"><strong>{{ lesson.title }}</strong></a>
+                ({{ lesson.level }})
+                <p>{{ lesson.summary }}</p>
+            </li>
+        {% empty %}
+            <li>No lessons found.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
