@@ -4,6 +4,7 @@ class Lesson(models.Model):
     LEVEL_CHOICES = [
         ('BEGINNER', 'Beginner'),
         ('INTERMEDIATE', 'Intermediate'),
+        ('UPPER_INTERMEDIATE', 'Upper-Intermediate'),
         ('ADVANCED', 'Advanced'),
     ]
 

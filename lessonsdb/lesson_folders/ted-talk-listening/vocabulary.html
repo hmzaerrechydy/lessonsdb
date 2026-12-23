@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <title>Vocabulary: Inside the Mind of a Procrastinator</title>
+  <style>
+    /* TED red, same as the lesson page */
+    [data-theme=light] {
+      --pico-primary: #e62b1e;
+      --pico-primary-background: #e62b1e;
+      --pico-primary-border: #e62b1e;
+      --pico-primary-underline: rgba(230, 43, 30, 0.5);
+      --pico-primary-hover: #b81f14;
+      --pico-primary-hover-background: #b81f14;
+      --pico-primary-hover-border: #b81f14;
+      --pico-primary-hover-underline: #b81f14;
+      --pico-primary-focus: rgba(230, 43, 30, 0.25);
+      --pico-primary-inverse: #fff;
+    }
+    main {
+      max-width: 560px;
+    }
+    progress {
+      accent-color: #e62b1e;
+    }
+    progress::-webkit-progress-value {
+      background-color: #e62b1e;
+    }
+    progress::-moz-progress-bar {
+      background-color: #e62b1e;
+    }
+    #card {
+      text-align: center;
+      min-height: 220px;
+    }
+    #term {
+      font-size: 2rem;
+      margin: 1.5rem 0;
+    }
+    #answer {
+      border-top: 1px solid var(--pico-muted-border-color);
+      padding-top: 1.5rem;
+    }
+    #definition {
+      font-size: 1.15rem;
+    }
+    #buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <p><a href="./">← Back to the lesson</a></p>
+    <h2>Vocabulary</h2>
+
+    <small id="progress"></small>
+    <progress id="progress-bar" value="0" max="6"></progress>
+
+    <article id="card">
+      <h3 id="term"></h3>
+      <div id="answer" hidden>
+        <p id="definition"></p>
+        <p><em id="example"></em></p>
+      </div>
+    </article>
+
+    <div id="buttons"></div>
+  </main>
+
+  <script>
+    const CARDS = [
+      {
+        term: "a procrastinator",
+        definition: "A person who keeps delaying things they should do.",
+        example: "I'm a terrible procrastinator: I always start my homework at midnight."
+      },
+      {
+        term: "deadline",
+        definition: "The time or date by which you must finish something.",
+        example: "The deadline for the essay is Friday at 5 p.m."
+      },
+      {
+        term: "instant gratification",
+        definition: "Wanting pleasure or a reward right now, not later.",
+        example: "Social media gives us instant gratification, so it's hard to stop scrolling."
+      },
+      {
+        term: "rational",
+        definition: "Based on clear thinking and good reasons, not on feelings.",
+        example: "The rational choice was to start early, but I watched TV instead."
+      },
+      {
+        term: "pull an all-nighter",
+        definition: "To stay awake all night to work or study.",
+        example: "I pulled an all-nighter to finish my project, and now I'm exhausted."
+      },
+      {
+        term: "it makes sense to...",
+        definition: "It is a good or sensible idea to...",
+        example: "It makes sense to start big projects early."
+      }
+    ];
+
+    const el = (id) => document.getElementById(id);
+    let queue = [];
+    let learned = 0;
+
+    function start() {
+      queue = CARDS.slice();
+      learned = 0;
+      showCard();
+    }
+
+    function showCard() {
+      el("term").textContent = queue[0].term;
+      el("answer").hidden = true;
+      updateProgress();
+      setButtons([["Show", reveal]]);
+    }
+
+    function reveal() {
+      el("definition").textContent = queue[0].definition;
+      el("example").textContent = `"${queue[0].example}"`;
+      el("answer").hidden = false;
+      setButtons([["Again", again, "outline"], ["Got it", good]]);
+    }
+
+    function again() {
+      queue.push(queue.shift());
+      showCard();
+    }
+
+    function good() {
+      queue.shift();
+      learned++;
+      if (queue.length > 0) {
+        showCard();
+      } else {
+        updateProgress();
+        el("term").textContent = "Well done! You've learned all the words.";
+        el("answer").hidden = true;
+        setButtons([["Start again", start]]);
+      }
+    }
+
+    function updateProgress() {
+      el("progress").textContent = `${learned} / ${CARDS.length} learned`;
+      el("progress-bar").max = CARDS.length;
+      el("progress-bar").value = learned;
+    }
+
+    function setButtons(list) {
+      const box = el("buttons");
+      box.innerHTML = "";
+      list.forEach(([label, action, cls]) => {
+        const btn = document.createElement("button");
+        btn.textContent = label;
+        if (cls) btn.className = cls;
+        btn.addEventListener("click", action);
+        box.appendChild(btn);
+      });
+    }
+
+    start();
+  </script>
+</body>
+</html>

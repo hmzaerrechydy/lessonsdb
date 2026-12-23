@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-from django.http import Http404
+from django.http import FileResponse, Http404
 from django.shortcuts import render
 
 LESSONS_ROOT = Path(__file__).resolve().parent / "lesson_folders"
@@ -60,3 +60,16 @@ def lesson_detail(request, slug):
         "title": meta.get("title", slug.replace("-", " ").title()),
         "lesson_html": html_file.read_text(encoding="utf-8"),
     })
+
+
+def lesson_asset(request, slug, filename):
+    """Serve a file (image, audio, etc.) stored inside a lesson folder."""
+    lesson_dir = (LESSONS_ROOT / slug).resolve()
+    if lesson_dir.parent != LESSONS_ROOT.resolve():
+        raise Http404("Lesson not found")
+
+    file_path = (lesson_dir / filename).resolve()
+    if not file_path.is_relative_to(lesson_dir) or not file_path.is_file():
+        raise Http404("File not found")
+
+    return FileResponse(open(file_path, "rb"))
